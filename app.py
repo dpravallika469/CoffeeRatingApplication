@@ -22,6 +22,7 @@ def initialize_db():
     """)
 
     cursor.execute("SELECT COUNT(*) FROM coffees")
+
     if cursor.fetchone()[0] == 0:
         coffees = [
             (1, "Cappuccino", 0),
@@ -35,6 +36,11 @@ def initialize_db():
         )
 
     conn.commit()
+
+    print("Database records:", cursor.execute(
+        "SELECT * FROM coffees"
+    ).fetchall())
+
     conn.close()
 
 @app.route("/")
@@ -48,7 +54,6 @@ def home():
 
 @app.route("/vote/<int:coffee_id>")
 def vote(coffee_id):
-
     conn = get_db()
     cursor = conn.execute(
         "UPDATE coffees SET votes = votes + 1 WHERE id = ?",
