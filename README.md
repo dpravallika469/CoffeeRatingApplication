@@ -36,3 +36,7 @@ Users can view different coffee items, vote for their favourite coffee, and see 
 
 ## Author
 D. Pravallika
+
+## Application Screenshot
+
+![Coffee Rating Application](CoffeeRatingScreenshot.png)
